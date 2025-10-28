@@ -1,0 +1,163 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BASE */
+body {
+  font-family: "Poppins", sans-serif;
+  background: #fff9f0;
+  color: #333;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+body.dark {
+  background: #1e1e1e;
+  color: #f5f5f5;
+}
+
+/* BANNER */
+.banner {
+  text-align: center;
+  background: linear-gradient(90deg, #fbc531, #e84118);
+  color: white;
+  padding: 2rem 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.banner h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.banner p {
+  font-size: 1.2rem;
+}
+
+#theme-toggle {
+  margin-top: 1rem;
+  background: white;
+  color: #e84118;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+#theme-toggle:hover {
+  background: #fdd6a2;
+  transform: scale(1.08);
+}
+
+/* GALERIA */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  padding: 1rem;
+  transition: transform 0.4s, box-shadow 0.4s;
+  cursor: pointer;
+}
+
+body.dark .card {
+  background: #2c2c2c;
+}
+
+.card:hover,
+.card.active {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.card img {
+  width: 150px;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+}
+
+/* ANIMAÇÕES SUAVES */
+@keyframes balancar {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(3deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.card:nth-child(1) img { animation: balancar 3s infinite ease-in-out; }
+.card:nth-child(3) img { animation: flutuar 3s infinite ease-in-out; }
+
+/* Tooltip (balão de fala) */
+.injected-tooltip {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  background: rgba(255,244,230,0.98);
+  border: 2px solid rgba(251,197,49,0.98);
+  border-radius: 14px;
+  color: #111;
+  font-weight: 700;
+  padding: 10px 14px;
+  max-width: 80%;
+  position: fixed;
+  z-index: 9999;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+}
+
+/* Animação temporária do piscar (cebolinha) */
+@keyframes piscar {
+  0%, 85%, 100% { opacity: 1; }
+  90% { opacity: 0; }
+}
+
+.temp-piscar {
+  animation: piscar 0.35s steps(1) 3 both;
+}
+
+/* RODAPÉ */
+footer {
+  background: #fbc531;
+  text-align: center;
+  padding: 1rem;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* RESPONSIVO */
+@media (max-width: 1024px) {
+  .galeria { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .banner h1 { font-size: 1.8rem; }
+  .banner p { font-size: 1rem; }
+  .card img { width: 120px; }
+  .galeria { grid-template-columns: 1fr; padding: 1rem; }
+}
+
+.card {
+  background-image: url("img/fundo.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 20px;
+  border-radius: 12px;
+}
